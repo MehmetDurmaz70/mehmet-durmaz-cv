@@ -35,6 +35,8 @@ html {
   background: var(--bg);
   color: var(--ink);
   font-family: var(--font-sans);
+  font-variant-ligatures: none;
+  font-feature-settings: "liga" 0, "clig" 0;
   -webkit-font-smoothing: antialiased;
 }
 
