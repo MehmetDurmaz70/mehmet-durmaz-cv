@@ -1,21 +1,85 @@
 {
   "profile": {
     "name": "Mehmet Durmaz",
-    "role": "",
-    "tagline": "Personal portfolio & CV — currently being updated.",
-    "about": "",
-    "location": "Istanbul",
+    "role": "MIS Student",
+    "tagline": "MIS student enthusiastic about researching, analyzing data, and uncovering hidden insights others overlook.",
+    "about": "I am a Management Information Systems (MIS) student with a strong curiosity for research, analytical evaluation, and discovering overlooked data—finding the hidden gem or pattern that nobody else noticed. I enjoy combining Python data analysis, SQL, and TypeScript with the focus and discipline I bring from track & field athletics, Ultimate Frisbee, and Rubik's Cube speedcubing.",
+    "location": "Istanbul, Turkey",
+    "institution": "Boğaziçi University",
     "links": {
-      "github": "https://github.com/MehmetDurmaz70",
-      "email": ""
+      "linkedin": "https://www.linkedin.com/in/mehmet-durmaz-b2a04729b/",
+      "github": "https://github.com/MehmetDurmaz70"
     }
   },
-  "projects": [],
-  "experience": [],
-  "skills": [],
-  "starterPrompts": [
-    "Who is Mehmet Durmaz?",
-    "What is on this site?",
-    "How can I contact Mehmet?"
+  "education": [
+    {
+      "period": "Ongoing",
+      "title": "B.A. in Management Information Systems (MIS)",
+      "organization": "Boğaziçi University · Istanbul",
+      "detail": "Focusing on data analysis, information systems, software development, and research-driven problem solving."
+    },
+    {
+      "period": "Summer School",
+      "title": "European Politics and Economics",
+      "organization": "Utrecht, Netherlands",
+      "detail": "Completed an international summer school program examining European political institutions, macroeconomic policy, and cross-disciplinary research."
+    }
+  ],
+  "skills": {
+    "Data & Engineering": [
+      "Python",
+      "Python OOP",
+      "Algorithms & Data Structures",
+      "SQL",
+      "TypeScript",
+      "NumPy",
+      "Pandas",
+      "Matplotlib",
+      "Microsoft Excel"
+    ],
+    "Analytical Strengths": [
+      "Deep Research & Data Discovery",
+      "Critical Evaluation",
+      "Finding Overlooked Patterns & Insights"
+    ],
+    "Languages": [
+      "Turkish (Native)",
+      "English (C1)",
+      "German (A2)"
+    ]
+  },
+  "projects": [
+    {
+      "title": "Task Manager",
+      "meta": "TypeScript",
+      "description": "Type-safe task management application built with clean TypeScript architecture.",
+      "url": "https://github.com/MehmetDurmaz70/Task-Manager"
+    },
+    {
+      "title": "Destructuring Field Guide",
+      "meta": "TypeScript",
+      "description": "Practical reference guide exploring modern TypeScript and JavaScript destructuring patterns.",
+      "url": "https://github.com/MehmetDurmaz70/Destructuring-Field-Guide"
+    },
+    {
+      "title": "NeetCode Submissions",
+      "meta": "Python · Algorithms",
+      "description": "Structured Python solutions covering core data structures and algorithmic problem solving.",
+      "url": "https://github.com/MehmetDurmaz70/neetcode-submissions"
+    }
+  ],
+  "interests": [
+    {
+      "name": "Track & Field Athletics",
+      "detail": "Primary sport — endurance, discipline, and consistent personal improvement."
+    },
+    {
+      "name": "Ultimate Frisbee",
+      "detail": "Team-based competitive sport combining strategy, speed, and communication."
+    },
+    {
+      "name": "Rubik's Cube Speedcubing",
+      "detail": "Pattern recognition, algorithmic thinking, and fast execution under pressure."
+    }
   ]
 }

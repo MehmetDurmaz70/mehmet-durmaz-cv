@@ -1,4 +1,6 @@
 (() => {
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
   function escapeHtml(str) {
     return String(str)
       .replace(/&/g, '&amp;')
@@ -7,78 +9,44 @@
       .replace(/"/g, '&quot;');
   }
 
-  // Hydrate sections dynamically ONLY when data/cv.json has entries;
-  // otherwise leave the clean empty placeholder slots untouched.
-  async function loadCv() {
-    try {
-      const res = await fetch('/api/cv');
-      if (!res.ok) return;
-      const cv = await res.json();
+  // =========================================================================
+  // 1. STOP-MOTION CLAYMATION TYPING LOOP (Alternates pixel-locked frames)
+  // =========================================================================
+  const deskStage = document.getElementById('desk-stage');
+  const frame2 = document.getElementById('desk-frame-2');
+  let frame2Ready = false;
+  let fastTyping = false;
 
-      const taglineEl = document.getElementById('hero-tagline');
-      if (taglineEl && cv.profile?.tagline) {
-        taglineEl.textContent = cv.profile.tagline;
-      }
-
-      if (cv.profile?.about && cv.profile.about.trim()) {
-        const el = document.getElementById('about-content');
-        if (el) el.innerHTML = `<p class="cv-prose">${escapeHtml(cv.profile.about)}</p>`;
-      }
-
-      if (Array.isArray(cv.projects) && cv.projects.length > 0) {
-        const el = document.getElementById('projects-content');
-        if (el) {
-          el.innerHTML = cv.projects
-            .map(
-              (p) => `
-              <article class="item-card">
-                <div class="item-head">
-                  <span class="item-title">${escapeHtml(p.title || '')}</span>
-                  <span class="item-meta">${escapeHtml(p.year || '')}</span>
-                </div>
-                ${p.description ? `<p class="item-desc">${escapeHtml(p.description)}</p>` : ''}
-                ${p.url ? `<a href="${escapeHtml(p.url)}" target="_blank" rel="noopener noreferrer" class="item-meta">View ↗</a>` : ''}
-              </article>`
-            )
-            .join('');
-        }
-      }
-
-      if (Array.isArray(cv.experience) && cv.experience.length > 0) {
-        const el = document.getElementById('experience-content');
-        if (el) {
-          el.innerHTML = cv.experience
-            .map(
-              (item) => `
-              <article class="item-card">
-                <div class="item-head">
-                  <span class="item-title">${escapeHtml(item.role || '')}</span>
-                  <span class="item-meta">${escapeHtml(item.period || '')}</span>
-                </div>
-                ${item.organization ? `<div class="item-meta">${escapeHtml(item.organization)}</div>` : ''}
-                ${item.detail ? `<p class="item-desc">${escapeHtml(item.detail)}</p>` : ''}
-              </article>`
-            )
-            .join('');
-        }
-      }
-
-      if (Array.isArray(cv.skills) && cv.skills.length > 0) {
-        const el = document.getElementById('skills-content');
-        if (el) {
-          el.innerHTML = `<div class="skill-tags">${cv.skills
-            .map((s) => `<span class="skill-tag">${escapeHtml(s)}</span>`)
-            .join('')}</div>`;
-        }
-      }
-    } catch {
-      // Keep clean empty placeholder slots visible
+  if (frame2) {
+    frame2.addEventListener('load', () => {
+      frame2Ready = true;
+    });
+    if (frame2.complete && frame2.naturalWidth > 0) {
+      frame2Ready = true;
     }
   }
-  loadCv();
+
+  // Natural stop-motion cadence: calm rhythmic typing at rest, faster when AI is answering
+  let toggleState = false;
+  function scheduleTypingTick() {
+    const delay = fastTyping
+      ? 150 + Math.random() * 90
+      : 320 + Math.random() * 240;
+
+    setTimeout(() => {
+      if (!prefersReducedMotion && frame2Ready && deskStage) {
+        toggleState = !toggleState;
+        deskStage.classList.toggle('typing-frame-b', toggleState);
+      }
+      scheduleTypingTick();
+    }, delay);
+  }
+  if (!prefersReducedMotion) {
+    scheduleTypingTick();
+  }
 
   // =========================================================================
-  // MINIMAL FLOATING AI CHAT DOCK
+  // 2. MINIMAL FLOATING AI CHAT DOCK
   // =========================================================================
   const aiDock = document.getElementById('ai-dock');
   const aiSheet = document.getElementById('ai-sheet');
@@ -142,7 +110,7 @@
   aiClearBtn?.addEventListener('click', () => {
     history.length = 0;
     if (aiMessages) {
-      aiMessages.innerHTML = `<div class="msg msg-assistant"><div class="msg-bubble">Hi — ask me anything about Mehmet Durmaz.</div></div>`;
+      aiMessages.innerHTML = `<div class="msg msg-assistant"><div class="msg-bubble">Hi — ask me anything about Mehmet's MIS background, Utrecht summer school, data &amp; Python skills, or athletics and speedcubing.</div></div>`;
     }
   });
 
@@ -152,6 +120,7 @@
     if (!text || sending) return;
 
     sending = true;
+    fastTyping = true;
     openDock(false);
     if (aiInput) aiInput.value = '';
     if (aiSendBtn) aiSendBtn.disabled = true;
@@ -181,6 +150,7 @@
       loader.textContent = 'Connection interrupted. Please try again.';
     } finally {
       sending = false;
+      fastTyping = false;
       if (aiSendBtn) aiSendBtn.disabled = false;
       if (aiMessages) aiMessages.scrollTop = aiMessages.scrollHeight;
     }
