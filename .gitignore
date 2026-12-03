@@ -1,0 +1,20 @@
+# Secrets & API Keys
+API KEYS.txt
+*.key
+.env
+.env.*
+
+# Reference & raw media (local only)
+reference/
+reference for cv project/
+prototype_assets_raw/
+.agents/
+
+# Dependencies
+node_modules/
+
+# Build & logs
+dist/
+*.log
+.DS_Store
+Thumbs.db

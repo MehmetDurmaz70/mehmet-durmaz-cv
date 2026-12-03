@@ -1,0 +1,108 @@
+{
+  "profile": {
+    "name": "Mehmet Durmaz",
+    "monogram": "MD",
+    "role": "Software Engineering & CS Student",
+    "headline": "Building quiet, type-safe software and intelligent web interfaces.",
+    "summary": "Undergraduate student at Boğaziçi University in Istanbul focused on clean full-stack engineering, TypeScript architecture, algorithmic problem solving, and practical AI systems. Drawn to Scandinavian software craft—interfaces where clarity, speed, and unseen engineering details compound.",
+    "location": "Istanbul, TR",
+    "coordinates": "41.0846° N, 29.0510° E",
+    "institution": "Boğaziçi University",
+    "availability": "Open to internships & engineering collaborations",
+    "links": {
+      "github": "https://github.com/MehmetDurmaz70",
+      "githubHandle": "@MehmetDurmaz70",
+      "email": "contact@mehmetdurmaz.dev"
+    }
+  },
+  "focusAreas": [
+    {
+      "label": "Core Languages",
+      "items": ["TypeScript", "JavaScript (ES2024+)", "Python", "SQL", "HTML5 / CSS3"]
+    },
+    {
+      "label": "Web & Systems",
+      "items": ["Node.js", "Express", "REST APIs", "React", "Responsive UI Architecture"]
+    },
+    {
+      "label": "AI & Algorithms",
+      "items": ["Google Gemini API", "LLM System Prompting", "Data Structures & Algorithms", "Git & GitHub CLI"]
+    }
+  ],
+  "projects": [
+    {
+      "id": "ai-cv-platform",
+      "title": "Personal CV & Conversational AI Twin",
+      "year": "2026",
+      "category": "Full-Stack · AI Engineering",
+      "tagTone": "sage",
+      "featured": true,
+      "description": "Scandinavian editorial personal site engineered with a single-source JSON architecture, interactive scroll ruler, spring-driven liquid-glass command dock, and a server-side Gemini 3.5 Flash assistant deployed continuously on Render.",
+      "tech": ["Node.js", "Express", "Gemini 3.5 Flash", "Vanilla JS", "Render"],
+      "url": "https://github.com/MehmetDurmaz70",
+      "snippet": "POST /api/chat -> Gemini 3.5 Flash\nGrounded in structured CV telemetry\nRate-limited · Zero client key exposure"
+    },
+    {
+      "id": "task-manager",
+      "title": "Task Manager",
+      "year": "2026",
+      "category": "TypeScript Application",
+      "tagTone": "sky",
+      "featured": false,
+      "description": "Strictly typed task management application focused on predictable state transitions, clean modular TypeScript structure, and distraction-free daily workflow execution.",
+      "tech": ["TypeScript", "State Modeling", "Clean Architecture"],
+      "url": "https://github.com/MehmetDurmaz70/Task-Manager",
+      "snippet": "interface Task {\n  readonly id: string;\n  title: string;\n  status: 'todo' | 'in_progress' | 'done';\n}"
+    },
+    {
+      "id": "destructuring-guide",
+      "title": "Destructuring Field Guide",
+      "year": "2026",
+      "category": "TypeScript · Developer Reference",
+      "tagTone": "amber",
+      "featured": false,
+      "description": "Hands-on technical field guide exploring modern TypeScript and JavaScript destructuring patterns, nested type inference, default bindings, and clean parameter ergonomics.",
+      "tech": ["TypeScript", "ESNext Patterns", "Documentation"],
+      "url": "https://github.com/MehmetDurmaz70/Destructuring-Field-Guide",
+      "snippet": "const { profile: { name, role }, projects = [] } = cvData;"
+    },
+    {
+      "id": "neetcode-submissions",
+      "title": "NeetCode Algorithmic Archive",
+      "year": "2025 — Present",
+      "category": "Algorithms · Python",
+      "tagTone": "neutral",
+      "featured": false,
+      "description": "Structured repository of Python solutions across core algorithmic paradigms—arrays, hashing, two pointers, trees, graphs, and dynamic programming—prioritizing optimal time and space complexity.",
+      "tech": ["Python", "Data Structures", "Complexity Analysis"],
+      "url": "https://github.com/MehmetDurmaz70/neetcode-submissions",
+      "snippet": "# Optimal O(n) time · O(n) space\nseen = {}\nfor i, num in enumerate(nums): ..."
+    }
+  ],
+  "timeline": [
+    {
+      "period": "Present",
+      "role": "Undergraduate Studies",
+      "organization": "Boğaziçi University · Istanbul",
+      "detail": "Pursuing foundational coursework in computer systems, software engineering, analytical problem solving, and AI-assisted application development."
+    },
+    {
+      "period": "2025 — 2026",
+      "role": "Independent Full-Stack & TypeScript Projects",
+      "organization": "Open Source (@MehmetDurmaz70)",
+      "detail": "Designing and shipping type-safe web utilities, interactive developer guides, and LLM-integrated backend services deployed to cloud infrastructure."
+    },
+    {
+      "period": "Ongoing",
+      "role": "Algorithmic Practice & Competitive Foundations",
+      "organization": "NeetCode / Python",
+      "detail": "Consistent practice across graph traversal, dynamic programming, and hash-based data structures with emphasis on clean, readable Python implementations."
+    }
+  ],
+  "starterPrompts": [
+    "What projects has Mehmet built?",
+    "Summarize Mehmet's technical stack",
+    "Tell me about his background at Boğaziçi",
+    "Mehmet hangi teknolojilerle çalışıyor?"
+  ]
+}
