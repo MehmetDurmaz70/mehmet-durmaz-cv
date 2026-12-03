@@ -10,32 +10,54 @@
   }
 
   // =========================================================================
-  // 1. SINGLE-IMAGE STOP-MOTION TYPING ANIMATION (Zero duplicate images!)
+  // 1. MULTI-FRAME ORGANIC STOP-MOTION TYPING LOOP (Zero duplicate images!)
   // =========================================================================
   const deskImg = document.getElementById('desk-figure');
-  const FRAME_A = '/assets/mehmet-desk.jpg';
-  const FRAME_B = '/assets/mehmet-desk-2.jpg';
+  const FRAMES = [
+    '/assets/mehmet-desk.jpg',
+    '/assets/mehmet-desk-2.jpg',
+    '/assets/mehmet-desk-3.jpg',
+    '/assets/mehmet-desk-4.jpg'
+  ];
 
-  let frameBReady = false;
+  const loaded = [true, false, false, false];
+  FRAMES.slice(1).forEach((src, i) => {
+    const img = new Image();
+    img.onload = () => { loaded[i + 1] = true; };
+    img.src = src;
+  });
+
+  // Choreographed natural typing rhythm: typing burst -> brief reading pause -> typing burst
+  const SEQUENCE = [
+    { f: 0, ms: 420 },
+    { f: 1, ms: 260 },
+    { f: 2, ms: 240 },
+    { f: 1, ms: 290 },
+    { f: 0, ms: 220 },
+    { f: 2, ms: 260 },
+    { f: 3, ms: 1350 }, // Natural thoughtful reading pause
+    { f: 0, ms: 380 },
+    { f: 2, ms: 250 },
+    { f: 1, ms: 270 },
+    { f: 0, ms: 900 }
+  ];
+
+  let stepIdx = 0;
   let fastTyping = false;
-  let showingB = false;
-
-  const preloadB = new Image();
-  preloadB.onload = () => {
-    frameBReady = true;
-  };
-  preloadB.src = FRAME_B;
 
   function tickTyping() {
+    const step = SEQUENCE[stepIdx % SEQUENCE.length];
+    stepIdx += 1;
+
     const delay = fastTyping
-      ? 160 + Math.random() * 80
-      : 340 + Math.random() * 240;
+      ? Math.min(step.ms, 210)
+      : step.ms;
 
     setTimeout(() => {
-      if (!prefersReducedMotion && frameBReady && deskImg) {
-        showingB = !showingB;
-        deskImg.src = showingB ? FRAME_B : FRAME_A;
-        deskImg.classList.toggle('typing-bob', showingB);
+      if (!prefersReducedMotion && deskImg) {
+        const targetFrame = loaded[step.f] ? step.f : (loaded[1] ? (step.f % 2) : 0);
+        deskImg.src = FRAMES[targetFrame];
+        deskImg.classList.toggle('typing-bob', targetFrame === 1 || targetFrame === 2);
       }
       tickTyping();
     }, delay);

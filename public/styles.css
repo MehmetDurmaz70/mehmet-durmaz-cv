@@ -114,6 +114,9 @@ a {
   width: 100%;
   height: auto;
   mix-blend-mode: multiply;
+  filter: brightness(1.032) contrast(1.015);
+  -webkit-mask-image: radial-gradient(ellipse 66% 66% at 50% 50%, #000 58%, transparent 96%);
+  mask-image: radial-gradient(ellipse 66% 66% at 50% 50%, #000 58%, transparent 96%);
   user-select: none;
   pointer-events: none;
   transition: transform 140ms var(--ease-out);
