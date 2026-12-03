@@ -86,8 +86,18 @@ setInterval(() => {
   }
 }, RATE_WINDOW_MS).unref();
 
-// Serve static frontend exclusively from ./public (never exposing root files)
-app.use(express.static(path.join(__dirname, 'public'), { maxAge: '1h', etag: true }));
+// Serve static frontend exclusively from ./public (no-cache on HTML/CSS/JS so updates apply immediately)
+app.use(
+  express.static(path.join(__dirname, 'public'), {
+    setHeaders: (res, filePath) => {
+      if (/\.(html|css|js)$/i.test(filePath)) {
+        res.setHeader('Cache-Control', 'no-cache, no-store, must-revalidate');
+      } else {
+        res.setHeader('Cache-Control', 'public, max-age=3600');
+      }
+    }
+  })
+);
 
 // Health check endpoint for Render
 app.get('/healthz', (_req, res) => {

@@ -4,28 +4,18 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Mehmet Durmaz — MIS Student</title>
-  <meta name="description" content="Mehmet Durmaz — Management Information Systems student enthusiastic about researching, analyzing data, and uncovering hidden insights." />
+  <meta name="description" content="Mehmet Durmaz — MIS student enthusiastic about analyzing data and uncovering hidden insights." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/styles.css" />
+  <link rel="stylesheet" href="/styles.css?v=4" />
 </head>
 <body>
-  <!-- Ultra-clean top navigation (no top-left brand clutter) -->
-  <header class="top-nav">
-    <div class="nav-spacer" aria-hidden="true"></div>
-
-    <nav class="nav-center" aria-label="Primary Navigation">
-      <a href="#about">About</a>
-      <a href="#education">Education</a>
-      <a href="#skills">Skills</a>
-      <a href="#projects">Projects</a>
-      <a href="#interests">Beyond Work</a>
-    </nav>
-
-    <div class="nav-right">
+  <!-- Completely clean top-left; only subtle LinkedIn & GitHub icons at top-right -->
+  <header class="top-bar">
+    <div class="top-right-icons">
       <a href="https://www.linkedin.com/in/mehmet-durmaz-b2a04729b/" target="_blank" rel="noopener noreferrer" class="icon-link" aria-label="LinkedIn" title="LinkedIn">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
           <rect x="2" y="9" width="4" height="12"></rect>
           <circle cx="4" cy="4" r="2"></circle>
@@ -37,159 +27,114 @@
           <path d="M9 18c-4.51 2-5-2-7-2"></path>
         </svg>
       </a>
-      <button type="button" class="ask-ai-btn" id="nav-ask-ai">
-        <span class="ask-ai-dot" aria-hidden="true"></span>
-        <span>Ask AI</span>
-      </button>
     </div>
   </header>
 
   <!-- ===================================================================== -->
-  <!-- EVGENII-STYLE HERO: PURE OFF-WHITE CANVAS + ANIMATED CLAYMATION DESK  -->
+  <!-- EVGENII-STYLE HERO: SINGLE CENTERED CLAYMATION FIGURE + BOTTOM-LEFT   -->
   <!-- ===================================================================== -->
   <section id="top" class="hero-stage">
-    <div class="hero-centerpiece" id="desk-stage">
+    <div class="hero-centerpiece">
       <img
-        id="desk-frame-1"
+        id="desk-figure"
         src="/assets/mehmet-desk.jpg"
-        alt="Mehmet sitting at his desk typing on a laptop in stop-motion claymation style"
-        class="desk-figure frame-visible"
-        width="560"
-        height="560"
-      />
-      <img
-        id="desk-frame-2"
-        src="/assets/mehmet-desk-2.jpg"
-        alt=""
-        aria-hidden="true"
-        class="desk-figure frame-overlay"
-        width="560"
-        height="560"
+        alt="Mehmet sitting at his desk working on a laptop"
+        class="desk-figure"
+        width="520"
+        height="520"
       />
     </div>
 
     <div class="hero-bottom-left">
       <h1 class="hero-name">Mehmet Durmaz</h1>
-      <p class="hero-tagline" id="hero-tagline">
-        MIS student enthusiastic about researching, analyzing data, and uncovering hidden insights others overlook.
-      </p>
+      <p class="hero-tagline">MIS student enthusiastic about analyzing data &amp; uncovering hidden insights.</p>
     </div>
   </section>
 
   <!-- ===================================================================== -->
-  <!-- QUIET, CLEAN SCANDINAVIAN CV SECTIONS                                 -->
+  <!-- CLEAN MODULAR SECTIONS (NO LONG EXPLANATIONS, CRISP SCANDINAVIAN UI)  -->
   <!-- ===================================================================== -->
-  <main class="cv-sections">
-    <section id="about" class="cv-block">
-      <div class="cv-label">About</div>
-      <div class="cv-content" id="about-content">
-        <p class="cv-prose">
-          I am a Management Information Systems (MIS) student with a strong curiosity for research, analytical evaluation, and discovering overlooked data—finding the hidden gem or pattern that nobody else noticed. I enjoy combining Python data analysis, SQL, and TypeScript with the focus and discipline I bring from track &amp; field athletics, Ultimate Frisbee, and Rubik's Cube speedcubing.
+  <main class="sections-wrap">
+    <div class="bento-grid">
+      <!-- BIO -->
+      <section class="card card-wide">
+        <span class="card-label">Bio</span>
+        <p class="bio-line">
+          Management Information Systems student drawn to deep research, data discovery, and finding the hidden signal others overlook.
         </p>
-      </div>
-    </section>
+      </section>
 
-    <section id="education" class="cv-block">
-      <div class="cv-label">Education</div>
-      <div class="cv-content" id="education-content">
-        <article class="row-item">
-          <div class="row-head">
-            <span class="row-title">B.A. in Management Information Systems (MIS)</span>
-            <span class="row-meta">Ongoing</span>
+      <!-- EDUCATION -->
+      <section class="card">
+        <span class="card-label">Education</span>
+        <div class="clean-list">
+          <div class="clean-row">
+            <strong>Boğaziçi University</strong>
+            <span>MIS · Istanbul</span>
           </div>
-          <div class="row-sub">Boğaziçi University · Istanbul</div>
-          <p class="row-desc">Focusing on data analysis, information systems, software development, and research-driven problem solving.</p>
-        </article>
-        <article class="row-item">
-          <div class="row-head">
-            <span class="row-title">European Politics and Economics — Summer School</span>
-            <span class="row-meta">Utrecht, NL</span>
+          <div class="clean-row">
+            <strong>Utrecht Summer School</strong>
+            <span>European Politics &amp; Economics</span>
           </div>
-          <div class="row-sub">Utrecht Summer School</div>
-          <p class="row-desc">Completed an international summer school program examining European political institutions, macroeconomic policy, and cross-disciplinary research.</p>
-        </article>
-      </div>
-    </section>
+        </div>
+      </section>
 
-    <section id="skills" class="cv-block">
-      <div class="cv-label">Skills &amp; Languages</div>
-      <div class="cv-content" id="skills-content">
-        <div class="skill-group">
-          <div class="group-title">Data &amp; Engineering</div>
-          <div class="skill-tags">
-            <span class="skill-tag">Python</span>
-            <span class="skill-tag">Python OOP</span>
-            <span class="skill-tag">Algorithms</span>
-            <span class="skill-tag">SQL</span>
-            <span class="skill-tag">TypeScript</span>
-            <span class="skill-tag">NumPy</span>
-            <span class="skill-tag">Pandas</span>
-            <span class="skill-tag">Matplotlib</span>
-            <span class="skill-tag">Excel</span>
+      <!-- HOBBIES -->
+      <section class="card">
+        <span class="card-label">Hobbies</span>
+        <div class="clean-list">
+          <div class="clean-row">
+            <strong>Track &amp; Field Athletics</strong>
+            <span>Primary</span>
+          </div>
+          <div class="clean-row">
+            <strong>Ultimate Frisbee</strong>
+            <span>Team Sport</span>
+          </div>
+          <div class="clean-row">
+            <strong>Rubik's Speedcubing</strong>
+            <span>Algorithms</span>
           </div>
         </div>
-        <div class="skill-group">
-          <div class="group-title">Languages</div>
-          <div class="skill-tags">
-            <span class="skill-tag">Turkish · Native</span>
-            <span class="skill-tag">English · C1</span>
-            <span class="skill-tag">German · A2</span>
-          </div>
-        </div>
-      </div>
-    </section>
+      </section>
 
-    <section id="projects" class="cv-block">
-      <div class="cv-label">Projects</div>
-      <div class="cv-content" id="projects-content">
-        <a class="row-item row-link" href="https://github.com/MehmetDurmaz70/Task-Manager" target="_blank" rel="noopener noreferrer">
-          <div class="row-head">
-            <span class="row-title">Task Manager</span>
-            <span class="row-meta">TypeScript ↗</span>
-          </div>
-          <p class="row-desc">Type-safe task management application built with clean TypeScript architecture.</p>
-        </a>
-        <a class="row-item row-link" href="https://github.com/MehmetDurmaz70/Destructuring-Field-Guide" target="_blank" rel="noopener noreferrer">
-          <div class="row-head">
-            <span class="row-title">Destructuring Field Guide</span>
-            <span class="row-meta">TypeScript ↗</span>
-          </div>
-          <p class="row-desc">Practical reference guide exploring modern TypeScript and JavaScript destructuring patterns.</p>
-        </a>
-        <a class="row-item row-link" href="https://github.com/MehmetDurmaz70/neetcode-submissions" target="_blank" rel="noopener noreferrer">
-          <div class="row-head">
-            <span class="row-title">NeetCode Submissions</span>
-            <span class="row-meta">Python ↗</span>
-          </div>
-          <p class="row-desc">Structured Python solutions covering core data structures and algorithmic problem solving.</p>
-        </a>
-      </div>
-    </section>
+      <!-- SKILLS & LANGUAGES -->
+      <section class="card card-wide">
+        <span class="card-label">Skills &amp; Languages</span>
+        <div class="pill-wrap">
+          <span class="pill">Python</span>
+          <span class="pill">OOP</span>
+          <span class="pill">Algorithms</span>
+          <span class="pill">SQL</span>
+          <span class="pill">TypeScript</span>
+          <span class="pill">NumPy</span>
+          <span class="pill">Pandas</span>
+          <span class="pill">Matplotlib</span>
+          <span class="pill">Excel</span>
+          <span class="pill pill-lang">English · C1</span>
+          <span class="pill pill-lang">German · A2</span>
+        </div>
+      </section>
 
-    <section id="interests" class="cv-block">
-      <div class="cv-label">Beyond Work</div>
-      <div class="cv-content" id="interests-content">
-        <div class="row-item">
-          <div class="row-head">
-            <span class="row-title">Track &amp; Field Athletics</span>
-            <span class="row-meta">Primary Sport</span>
-          </div>
-          <p class="row-desc">Endurance, discipline, and consistent personal improvement.</p>
+      <!-- PROJECTS -->
+      <section class="card card-wide">
+        <span class="card-label">Projects</span>
+        <div class="projects-row">
+          <a class="proj-tile" href="https://github.com/MehmetDurmaz70/Task-Manager" target="_blank" rel="noopener noreferrer">
+            <strong>Task Manager</strong>
+            <span>TypeScript ↗</span>
+          </a>
+          <a class="proj-tile" href="https://github.com/MehmetDurmaz70/Destructuring-Field-Guide" target="_blank" rel="noopener noreferrer">
+            <strong>Destructuring Field Guide</strong>
+            <span>TypeScript ↗</span>
+          </a>
+          <a class="proj-tile" href="https://github.com/MehmetDurmaz70/neetcode-submissions" target="_blank" rel="noopener noreferrer">
+            <strong>NeetCode Submissions</strong>
+            <span>Python ↗</span>
+          </a>
         </div>
-        <div class="row-item">
-          <div class="row-head">
-            <span class="row-title">Ultimate Frisbee</span>
-          </div>
-          <p class="row-desc">Team-based competitive sport combining strategy, speed, and communication.</p>
-        </div>
-        <div class="row-item">
-          <div class="row-head">
-            <span class="row-title">Rubik's Cube Speedcubing</span>
-          </div>
-          <p class="row-desc">Pattern recognition, algorithmic thinking, and fast execution under pressure.</p>
-        </div>
-      </div>
-    </section>
+      </section>
+    </div>
 
     <footer class="quiet-footer">
       <span>Mehmet Durmaz</span>
@@ -201,7 +146,7 @@
   </main>
 
   <!-- ===================================================================== -->
-  <!-- MINIMAL GEMINI-STYLE FLOATING GLASS AI BAR (BOTTOM CENTER)            -->
+  <!-- MINIMAL APPLE-STYLE FLOATING LIQUID-GLASS AI BAR (BOTTOM CENTER)      -->
   <!-- ===================================================================== -->
   <aside class="ai-dock" id="ai-dock" aria-label="Mehmet AI Assistant">
     <div class="ai-sheet" id="ai-sheet" role="dialog" aria-label="AI Chat" aria-hidden="true">
@@ -219,7 +164,7 @@
       <div class="ai-messages" id="ai-messages" aria-live="polite">
         <div class="msg msg-assistant">
           <div class="msg-bubble">
-            Hi — ask me anything about Mehmet's MIS background, Utrecht summer school, data &amp; Python skills, or athletics and speedcubing.
+            Hi — ask me anything about Mehmet's MIS background, Utrecht summer school, Python &amp; data skills, or athletics and speedcubing.
           </div>
         </div>
       </div>
@@ -234,15 +179,15 @@
         placeholder="Ask anything about Mehmet..."
         aria-label="Ask anything about Mehmet"
       />
-      <button type="submit" class="ai-send" id="ai-send-btn" aria-label="Send">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M5 12h14"></path>
-          <path d="m12 5 7 7-7 7"></path>
+      <button type="submit" class="apple-send-btn" id="ai-send-btn" aria-label="Send message">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 19V5"></path>
+          <path d="M5 12l7-7 7 7"></path>
         </svg>
       </button>
     </form>
   </aside>
 
-  <script src="/app.js" defer></script>
+  <script src="/app.js?v=4" defer></script>
 </body>
 </html>

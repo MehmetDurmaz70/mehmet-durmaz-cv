@@ -10,43 +10,48 @@
   }
 
   // =========================================================================
-  // 1. STOP-MOTION CLAYMATION TYPING LOOP (Alternates pixel-locked frames)
+  // 1. SINGLE-IMAGE STOP-MOTION TYPING ANIMATION (Zero duplicate images!)
   // =========================================================================
-  const deskStage = document.getElementById('desk-stage');
-  const frame2 = document.getElementById('desk-frame-2');
-  let frame2Ready = false;
+  const deskImg = document.getElementById('desk-figure');
+  const FRAME_A = '/assets/mehmet-desk.jpg';
+  const FRAME_B = '/assets/mehmet-desk-2.jpg';
+
+  let frameBReady = false;
   let fastTyping = false;
+  let showingB = false;
 
-  if (frame2) {
-    frame2.addEventListener('load', () => {
-      frame2Ready = true;
-    });
-    if (frame2.complete && frame2.naturalWidth > 0) {
-      frame2Ready = true;
-    }
-  }
+  const preloadB = new Image();
+  preloadB.onload = () => {
+    frameBReady = true;
+  };
+  preloadB.src = FRAME_B;
 
-  // Natural stop-motion cadence: calm rhythmic typing at rest, faster when AI is answering
-  let toggleState = false;
-  function scheduleTypingTick() {
+  function tickTyping() {
     const delay = fastTyping
-      ? 150 + Math.random() * 90
-      : 320 + Math.random() * 240;
+      ? 160 + Math.random() * 80
+      : 340 + Math.random() * 240;
 
     setTimeout(() => {
-      if (!prefersReducedMotion && frame2Ready && deskStage) {
-        toggleState = !toggleState;
-        deskStage.classList.toggle('typing-frame-b', toggleState);
+      if (!prefersReducedMotion && frameBReady && deskImg) {
+        showingB = !showingB;
+        deskImg.src = showingB ? FRAME_B : FRAME_A;
+        deskImg.classList.toggle('typing-bob', showingB);
       }
-      scheduleTypingTick();
+      tickTyping();
     }, delay);
   }
-  if (!prefersReducedMotion) {
-    scheduleTypingTick();
+  if (!prefersReducedMotion) tickTyping();
+
+  // Gently fade out fixed bottom-left signature when user scrolls down to CV cards
+  const heroSig = document.querySelector('.hero-bottom-left');
+  if (heroSig) {
+    window.addEventListener('scroll', () => {
+      heroSig.classList.toggle('is-scrolled', window.scrollY > 140);
+    }, { passive: true });
   }
 
   // =========================================================================
-  // 2. MINIMAL FLOATING AI CHAT DOCK
+  // 2. MINIMAL APPLE-STYLE FLOATING AI CHAT DOCK
   // =========================================================================
   const aiDock = document.getElementById('ai-dock');
   const aiSheet = document.getElementById('ai-sheet');
@@ -56,7 +61,6 @@
   const aiMessages = document.getElementById('ai-messages');
   const aiCloseBtn = document.getElementById('ai-close-btn');
   const aiClearBtn = document.getElementById('ai-clear-btn');
-  const navAskBtn = document.getElementById('nav-ask-ai');
 
   const history = [];
   let sending = false;
@@ -73,7 +77,6 @@
   }
 
   aiInput?.addEventListener('focus', () => openDock(false));
-  navAskBtn?.addEventListener('click', () => openDock(true));
   aiCloseBtn?.addEventListener('click', closeDock);
 
   window.addEventListener('keydown', (e) => {
@@ -110,7 +113,7 @@
   aiClearBtn?.addEventListener('click', () => {
     history.length = 0;
     if (aiMessages) {
-      aiMessages.innerHTML = `<div class="msg msg-assistant"><div class="msg-bubble">Hi — ask me anything about Mehmet's MIS background, Utrecht summer school, data &amp; Python skills, or athletics and speedcubing.</div></div>`;
+      aiMessages.innerHTML = `<div class="msg msg-assistant"><div class="msg-bubble">Hi — ask me anything about Mehmet's MIS background, Utrecht summer school, Python &amp; data skills, or athletics and speedcubing.</div></div>`;
     }
   });
 
